@@ -5,23 +5,37 @@
 <style>
 html{background:#050711;scroll-behavior:smooth;scroll-padding-top:24px}body{max-width:1320px;background:none;padding:18px 5vw 80px;font-family:Inter,"Helvetica Neue",Arial,sans-serif}body:before{content:"";position:absolute;inset:0 0 auto;height:900px;z-index:-1;background:radial-gradient(ellipse at 78% 34%,#34216f77,transparent 49%),radial-gradient(ellipse at 6% 45%,#005a7838,transparent 46%)}nav a{text-decoration:none;font-weight:650}nav strong{font-size:26px;letter-spacing:-1.5px}.navlinks{display:flex;gap:26px;align-items:center}.navlinks a:first-child{color:#dedff8}article{grid-template-columns:1fr 1fr;gap:4%;padding:clamp(36px,5vw,84px) 0}h1{font-size:clamp(46px,5.5vw,83px);letter-spacing:-.064em;line-height:1.01;margin:22px 0}em{background:linear-gradient(115deg,#70fff1,#60caff 47%,#bd93ff);background-clip:text;color:transparent}article p{max-width:475px;font-size:clamp(17px,1.45vw,21px);line-height:1.5}.cta,button{transition:transform .2s,box-shadow .2s;background:linear-gradient(110deg,#86fff0,#6ed9ff);border-radius:14px}button:hover,.cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px #48daff35}article .cta{width:auto;padding:16px 26px;margin-bottom:4px}.card,form{background:linear-gradient(145deg,#121729,#090d1a);border:1px solid #ffffff24;box-shadow:inset 0 1px #ffffff0b}.featured{background:linear-gradient(125deg,#10313d,#151831 80%);border-color:#43bfd6}.stage{position:relative;isolation:isolate;background:linear-gradient(160deg,#161634e0,#090d1df5);border-radius:32px;padding:20px;border:1px solid #9e96ff66;box-shadow:0 26px 85px #0008,0 0 65px #633dff21,inset 0 1px #ffffff2e}.stage header,.tabs,.actions{display:flex;align-items:center;justify-content:space-between;gap:6px}.stage header{padding:2px 6px;color:#ddd9ff;font:11px monospace;letter-spacing:1.5px}.dot{display:inline-block;width:8px;height:8px;border-radius:100%;background:#66ffe9;box-shadow:0 0 14px aqua;margin-right:7px}canvas{display:block;width:100%;height:auto;aspect-ratio:3/1;filter:drop-shadow(0 0 10px #536aff88)}.tabs{background:#060919;border:1px solid #ffffff18;padding:4px;border-radius:14px}.tabs button,.actions button{font-size:14px;padding:10px 4px;margin:0}.tabs button,.actions button+button{background:transparent;color:#bcc5e3}.tabs button[aria-pressed=true]{background:#313a63;color:white;box-shadow:inset 0 1px #ffffff38}.event{display:flex;align-items:center;gap:13px;animation:rise .42s backwards;padding:12px 0;border-bottom:1px solid #ffffff16;line-height:1.35;font-size:15px}.event:nth-child(2){animation-delay:.28s}.event:nth-child(3){animation-delay:.56s}.icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:13px;color:#83e9ff;background:#143046}.event:nth-child(2) .icon{background:#2c2252;color:#c9adff}.event:last-child .icon{background:#413221;color:#ffda95}.event b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#a9b3d4;margin-bottom:3px}.actions{margin-top:14px}.actions button+button{width:55%;border:1px solid #ffffff30}.stage small{font-size:12px;text-align:center;margin:10px 0 0}.intro{border-top:1px solid #ffffff22;padding:48px 0 18px}.intro h2{font-size:clamp(32px,4vw,56px);letter-spacing:-.05em}.intro p{max-width:690px;font-size:18px}.card h2{letter-spacing:-.04em}.card a:not(.cta){display:inline-block;padding:8px 0;font-weight:bold}.card{transition:border-color .2s}.card:hover{border-color:#92defa}form{margin-top:54px}label{font-weight:600}input,textarea,select{font-weight:400;background:#080c1b}#plan{margin-top:14px}summary{color:#8eeaff}a:focus-visible,button:focus-visible{outline:3px solid #ffca79} @keyframes rise{from{opacity:0;transform:translateY(10px)}}@media(max-width:870px){article{grid-template-columns:1fr;gap:28px}article p{max-width:600px}.stage{max-width:590px;width:100%;justify-self:center}h1{font-size:clamp(44px,9vw,70px)}.stage{padding:14px}.navlinks{gap:14px}.navlinks a{font-size:13px}.tabs button,.actions button{font-size:13px}.tag{font-size:11px;letter-spacing:1.5px}nav strong{font-size:22px}.event{font-size:14px}canvas{max-height:170px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
-<nav><a href="https://www.liv8ai.com"><strong>LIV<em>8</em> AI</strong></a><div class="navlinks"><a href="#pricing">Pricing</a><a href="#builder">Build my team ↗</a></div></nav>
-<article><div><span class="tag"><i class="dot"></i> MANAGED AI TEAMS</span><h1>From “Are you free Friday?” to <em>“You’re booked.”</em></h1><p>Your team sets the rules. LIV8 handles the back-and-forth, updates the CRM and brings exceptions to a person for approval.</p><a class="cta" href="#demo">Try a customer request ↓</a><small>Explore a sample business. No signup required.</small></div>
+<style>
+dialog{width:min(960px,96vw);max-height:94dvh;padding:16px;border:1px solid #6575ab;border-radius:22px;background:#0b1021;color:white;box-shadow:0 18px 100px #171748}dialog::backdrop{background:#020514e8;backdrop-filter:blur(12px)}dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px}dialog button{width:auto;margin:0;padding:8px 14px}video{width:100%;display:block;max-height:65dvh;aspect-ratio:16/9;background:black;margin:14px auto;border-radius:12px}body:has(dialog[open]){overflow:hidden}.watch{width:auto;padding:15px 21px}.watch span{font-size:13px;margin-left:9px}.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 36px}.cases div{padding:18px;border-left:2px solid #9581ff;background:linear-gradient(105deg,#25224b90,transparent)}.cases b{display:block;margin-bottom:7px}#options .card{display:flex;flex-direction:column}#options .cta{margin-top:auto}.intro{padding-top:34px}.intro p{max-width:810px} @media(max-width:780px){.cases{grid-template-columns:1fr}.watch{width:100%}}
+</style><nav><a href="https://www.liv8ai.com"><strong>LIV<em>8</em> AI</strong></a><div class="navlinks"><a href="#paths">Plans</a><a href="#builder">Build my team ↗</a></div></nav>
+<article><div><span class="tag"><i class="dot"></i> LIV8 AI × HIGHLEVEL</span><h1>While you’re with a client, <em>who’s helping the next one?</em></h1><p>A lead texts during a job. A quote expires in your inbox. Suddenly it’s 9 PM and you’re still catching up. We build a team in HighLevel to handle the routine work and bring decisions back to you.</p><button class="watch">▶　Learn More <span>1:26</span></button><small>Watch HighLevel Managed Agents in action.</small><a href="#demo">Try a customer request ↓</a></div>
+<dialog id="film" aria-labelledby="filmTitle"><header><strong id="filmTitle">HighLevel Managed Agents</strong><button id="dismiss">Close ×</button></header><video playsinline controls preload="none" src="/highlevel-overview.mp4"></video><a href="/highlevel-overview.mp4" target="_blank" rel="noopener">Open video separately ↗</a></dialog>
 <div class="stage" id="demo"><header><span><i class="dot"></i> INTERACTIVE DEMO</span><span>LIV8 / AI</span></header>
 <canvas id="wave" width="1080" height="360" aria-hidden="true"></canvas>
 <div class="tabs"><button aria-pressed="true">Booking</button><button aria-pressed="false">Follow-up</button><button aria-pressed="false">Support</button></div>
 <div id="events" aria-live="polite"></div>
 <div class="actions"><button id="yes">Approve</button><button id="no">Take over</button></div>
 <small>Simulation only · No messages or bookings are sent.</small></div></article>
-<div class="intro" id="pricing"><span class="tag">YOUR TEAM STAYS IN CHARGE</span><h2>Give the busywork <em>a new home.</em></h2><p>Pick one task or connect an entire department. We build around your policies, test real customer scenarios with your staff and review missed questions each month.</p></div>
+<div class="intro"><span class="tag">WHAT WE BUILD</span><h2>Start with the work <em>that keeps slipping.</em></h2><p>We connect the right roles to your inbox, calendar and CRM. You decide what can happen automatically and what needs a person’s approval.</p></div>
+<div class="cases"><div><b>Home services</b>On a roof when a lead texts? Check the ZIP code, collect job details and offer an estimate slot.</div>
+<div><b>Salons & studios</b>Last-minute cancellation? Offer the opening to opted-in clients and confirm the new booking.</div>
+<div><b>Sales & real estate</b>Quote or showing gone quiet? Follow up, record the reply and flag price questions for your team.</div>
+<div><b>Online stores</b>Another “Where’s my order?” Check tracking and send an update. Route refund decisions to a manager.</div>
+<div><b>Coaches & consultants</b>New client signed? Send the welcome email, collect intake answers and book the kickoff.</div>
+<div><b>Local brands & creators</b>No posts ready for next week? Turn this month’s offers into a content calendar and drafts for approval.</div></div>
+<div class="intro"><span class="tag">HOW IT WORKS</span><h2>HighLevel runs the software.<br><em>We build your process.</em></h2><p>On a call, we map one customer journey from first message to final follow-up. We use your policies and examples to configure HighLevel Managed Agents, connect the tools they need and test exceptions with your staff before launch.</p><button class="watch">▶　Learn More <span>HighLevel · 1:26</span></button></div>
+<div class="intro" id="paths"><span class="tag">TWO WAYS TO WORK WITH LIV8</span><h2>Who runs it after launch?</h2></div>
+<section id="options"><div class="card featured"><span class="tag">MANAGED BY LIV8</span><h2>We keep it running.</h2><b>From $197/month</b><p>We build and monitor your agents. Every month we review results, fix missed responses and update workflows, knowledge and HighLevel snapshots as needed.</p><p>For a social media role, we produce a fresh batch of posts each month. For sales, we review unanswered leads and refine follow-ups. We agree on volume and approvals before launch.</p><a class="cta" href="#pricing">Compare managed plans ↓</a></div>
+<div class="card"><span class="tag">SELF-MANAGED</span><h2>We build it. You run it.</h2><b>One-time setup fee · Quoted after a call</b><p>We configure your agents, test the process and train your team. You get the setup guide and take over monitoring, content and updates.</p><p>After handoff, pay for your HighLevel CRM subscription and applicable usage. No monthly LIV8 management fee.</p><a class="cta" href="https://www.liv8ai.com/book-a-call">Book a setup call →</a><a href="#builder" id="self">Plan a self-managed team ↓</a></div></section>
+<div class="intro" id="pricing"><span class="tag">MANAGED BY LIV8</span><h2>Choose your monthly team.</h2></div>
 <section><div class="card"><span class="tag">01 / STARTER</span><h2>$197 <small style="display:inline;font-size:16px">/ month</small></h2>One AI employee for your biggest bottleneck.<p>First 10 new Starter customers get $99 off month one. Pay <b>$98</b>, then $197 monthly.</p><a href="#builder" data-size="1">Start with one →</a></div>
 <div class="card featured"><span class="tag">02 / RECOMMENDED PAIR</span><h2>$297 / month</h2>One answers. One books.<p>Pair lead response with booking or choose two other roles. <b>$100 more per month</b> than Starter.</p><a href="#builder" data-size="2">Build my pair →</a></div><div class="card featured"><span class="tag">03 / FULL TEAM</span><h2>$997 / month</h2><strong>Up to 15 AI agents</strong><p>Connect sales, service and operations. Start with the roles you need today and add more as you grow, up to 15 for one monthly base price.</p><a href="#builder" data-size="15">Plan my full team →</a></div>
 <div class="card"><span class="tag">04 / 16+ AGENTS</span><h2>Custom quote</h2><p>Need more than 15 agents? Book a call to walk us through your teams, workload and integrations. After the call, we’ll put together a custom proposal with roles and pricing.</p><a class="cta" href="https://www.liv8ai.com/book-a-call">Book a custom quote call →</a></div></section>
-<h2>What’s included</h2><p>Training on your approved information, CRM updates and monthly tuning are included. Voice, messaging and other usage costs are scoped separately. </p>
+<h2>Included in managed plans</h2><p>Training on your approved information, CRM updates and monthly tuning are included. Voice, messaging and other usage costs are scoped separately. </p>
 <form id="builder"><span class="tag">FREE TEAM PLANNER</span><h2>Where does the work pile up?</h2>
-<div class="grid"><label>What do you sell?<input id="offer" placeholder="Roof repairs in Tampa" maxlength="160"></label><label>Business website (optional, for review)<input id="site" placeholder="yourcompany.com" maxlength="180"></label>
+<label>Who will manage your team?<select id="mode"><option value="managed">LIV8 manages it monthly</option><option value="self">My team takes over after setup</option></select></label><div class="grid"><label>What do you sell?<input id="offer" placeholder="Roof repairs in Tampa" maxlength="160"></label><label>Business website (optional, for review)<input id="site" placeholder="yourcompany.com" maxlength="180"></label>
 <label>People on your team today<input id="now" type="number" min="0" max="10000" value="1"></label><label>Target team size, including you<input id="goal" type="number" min="1" max="10000" value="3"></label>
-<label>Biggest problem<select id="pain"><option>Slow replies</option><option>Scheduling back and forth</option><option>Quotes going cold</option><option>Repeated support questions</option><option>Admin overload</option></select></label>
+<label>Biggest problem<select id="pain"><option>Slow replies</option><option>Scheduling back and forth</option><option>Quotes going cold</option><option>Repeated support questions</option><option>Admin overload</option><option>Inconsistent social content</option></select></label>
 <label>Next priority<select id="priority"></select></label></div>
 <label id="question"></label><input id="rule" maxlength="350" aria-labelledby="question">
 <details><summary>Teach the team your rules</summary>
@@ -54,19 +68,21 @@ const jobs=[
 el('priority').innerHTML=el('pain').innerHTML
 function choices(){const i=el('pain').selectedIndex;for(const o of el('priority').options)o.disabled=o.index===i
 if(el('priority').selectedIndex===i)el('priority').selectedIndex=i===0?1:0
-el('question').textContent=jobs[i][2];el('rule').value=''}
+el('question').textContent=jobs[roleIndex('pain')][2];el('rule').value=''}
 choices()
-function roles(){return [...new Set([el('pain').selectedIndex,el('priority').selectedIndex,...jobs.keys()])].slice(0,+val('size')>15?2:+val('size'))}
+function roleIndex(id){const k=el(id).selectedIndex;return k===5?10:k}
+function roles(){return [...new Set([roleIndex("pain"),roleIndex("priority"),...jobs.keys()])].slice(0,+val('size')>15?2:+val('size'))}
 function render(){
 const n=+val('size'),gap=Math.max(0,+val('goal')- +val('now')),cost=Math.round(gap*+val('rate')*40*52/12)
-const custom=n>15
-el('book').textContent=custom?'Book a custom quote call →':'Book a team design call →'
-el('book').className=custom?'cta':''
-el('plan').textContent=(custom?'16+ agents · Two priorities for your call':n+' suggested role'+(n===1?'':'s'))+'\n'+(val('offer')||'Your business')+(custom?'\n\nBook a call at https://www.liv8ai.com/book-a-call for a custom quote.':'')+'\n\n'+roles().map((i,k)=>(k+1)+'. '+jobs[i][0]+' — '+jobs[i][1]).join('\n\n')+(custom?'':'\n\nLIV8 monthly base • ')+(['','$197 ($98 introductory month if eligible)','$297'][n]||(custom?'':'$997 · Full Team (up to 15 agents)'))+'\n'+gap+' additional full-time hires • $'+cost.toLocaleString('en-US')+'/month'
+const custom=n>15,self=val("mode")==="self"
+el('book').textContent=self?'Book a setup quote call →':custom?'Book a custom quote call →':'Book a team design call →'
+el('book').className=self||custom?'cta':''
+el('plan').textContent=(self?'Self-managed • One-time setup quoted after a call. Then HighLevel CRM and applicable usage only. Your team handles updates.\n\n':'Managed by LIV8 • Monthly monitoring and updates\n\n')+(custom?'16+ agents · Two priorities for your call':n+' suggested role'+(n===1?'':'s'))+'\n'+(val('offer')||'Your business')+(custom?'\n\nBook a call at https://www.liv8ai.com/book-a-call for a custom quote.':'')+'\n\n'+roles().map((i,k)=>(k+1)+'. '+jobs[i][0]+' — '+jobs[i][1]).join('\n\n')+(self||custom?'':'\n\nLIV8 monthly base • ')+ (self?'':['','$197 ($98 introductory month if eligible)','$297'][n]||(custom?'':'$997 · Full Team (up to 15 agents)'))+'\n'+gap+' additional full-time hires • $'+cost.toLocaleString('en-US')+'/month'
 }
 el('builder').oninput=e=>{if(e.target.id==='pain')choices();render()}
+el('self').onclick=()=>{el('mode').value='self';render()}
 el('builder').onsubmit=e=>e.preventDefault()
-document.querySelectorAll('[data-size]').forEach(a=>a.onclick=()=>{el('size').value=a.dataset.size;render()})
+document.querySelectorAll('[data-size]').forEach(a=>a.onclick=()=>{el('mode').value='managed';el('size').value=a.dataset.size;render()})
 el('file').onchange=async e=>{const f=e.target.files[0];if(!f)return
 const t=f.size<=16000&&/\.txt$/i.test(f.name)?await f.text():''
 if(!t||t.length+val('facts').length+1>4000){el('notice').textContent='Choose a shorter .txt file or paste the key points.';return}
@@ -116,4 +132,15 @@ function show(i,result){
 tabs.forEach((b,i)=>b.onclick=()=>show(i,0));show(0,0)
 })()
 </script>
-</html>
+<script>
+(()=>{
+const dialog=document.querySelector('#film'),video=dialog.querySelector('video')
+document.querySelectorAll('.watch').forEach(button=>button.onclick=()=>{
+dialog.showModal()
+video.play().catch(()=>{})
+})
+document.querySelector('#dismiss').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog&&e.target.getBoundingClientRect().top>e.clientY)dialog.close()}
+dialog.onclose=()=>video.pause()
+})()
+</script></html>
