@@ -15,7 +15,7 @@ export async function createLocation({agencyToken,companyId,name,approved}){
  return post('locations',agencyToken,{companyId,name})
 }
 export async function startDrafts({locationToken,locationId,orderId,roles,approvedFacts,handoff,approved}){
- if(approved!==true||!locationId||!orderId||!approvedFacts||!handoff||!Array.isArray(roles)||roles.length<1||roles.length>5||!roles.every(r=>typeof r==='string'&&r.trim()))throw Error('Incomplete reviewed plan')
+ if(approved!==true||!locationId||!orderId||!approvedFacts||!handoff||!Array.isArray(roles)||roles.length<1||roles.length>15||!roles.every(r=>typeof r==='string'&&r.trim()))throw Error('Incomplete reviewed plan')
  const builds=[]
  for(const [i,role] of roles.entries()){
  const message=['Create a draft only. Do not publish or contact anyone.',role,
