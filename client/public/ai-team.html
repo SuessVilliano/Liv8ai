@@ -7,7 +7,7 @@ html{background:#050711;scroll-behavior:smooth;scroll-padding-top:24px}body{max-
 </style>
 <style>
 dialog{width:min(960px,96vw);max-height:94dvh;padding:16px;border:1px solid #6575ab;border-radius:22px;background:#0b1021;color:white;box-shadow:0 18px 100px #171748}dialog::backdrop{background:#020514e8;backdrop-filter:blur(12px)}dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px}dialog button{width:auto;margin:0;padding:8px 14px}video{width:100%;display:block;max-height:65dvh;aspect-ratio:16/9;background:black;margin:14px auto;border-radius:12px}body:has(dialog[open]){overflow:hidden}.watch{width:auto;padding:15px 21px}.watch span{font-size:13px;margin-left:9px}.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 36px}.cases div{padding:18px;border-left:2px solid #9581ff;background:linear-gradient(105deg,#25224b90,transparent)}.cases b{display:block;margin-bottom:7px}#options .card{display:flex;flex-direction:column}#options .cta{margin-top:auto}.intro{padding-top:34px}.intro p{max-width:810px} @media(max-width:780px){.cases{grid-template-columns:1fr}.watch{width:100%}}
-.stage .tabs,.cost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cost{gap:24px;align-items:center}.cost h2{margin-bottom:0}.cost input{margin-bottom:0}@media(max-width:740px){.cost{grid-template-columns:1fr;gap:14px}.stage .tabs button{font-size:12px}}</style><nav><a href="https://www.liv8ai.com"><strong>LIV<em>8</em> AI</strong></a><div class="navlinks"><a href="#paths">Plans</a><a href="#builder">Build my team ↗</a></div></nav>
+.stage .tabs,.cost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cost{gap:24px;align-items:center}.cost h2{margin-bottom:0}.cost input{margin-bottom:0}@media(max-width:740px){.cost{grid-template-columns:1fr;gap:14px}.stage .tabs button{font-size:12px}}</style><nav id="top"><a href="https://www.liv8ai.com"><strong>LIV<em>8</em> AI</strong></a><div class="navlinks"><a href="#paths">Plans</a><a href="#builder">Build my team ↗</a></div></nav>
 <article><div><span class="tag"><i class="dot"></i> LIV8 AI × HIGHLEVEL</span><h1>You close at 5.<br><em>Who answers at 7?</em></h1><p>You’re at dinner when the phone rings. Is it a routine booking, a customer who needs help tonight or a question that can wait? We build a HighLevel team that answers after hours and alerts the right person when it matters.</p><button class="watch">▶　Learn More <span>1:26</span></button><small>Watch HighLevel Managed Agents in action.</small><a href="#demo">Try a customer request ↓</a></div>
 <dialog id="film" aria-labelledby="filmTitle"><header><strong id="filmTitle">HighLevel Managed Agents</strong><button id="dismiss">Close ×</button></header><video playsinline controls preload="none" src="/highlevel-overview.mp4"></video><a href="/highlevel-overview.mp4" target="_blank" rel="noopener">Open video separately ↗</a></dialog>
 <div class="stage" id="demo"><header><span><i class="dot"></i> INTERACTIVE DEMO</span><span>LIV8 / AI</span></header>
@@ -159,4 +159,72 @@ dialog.onclose=()=>video.pause()
  hours.oninput=rate.oninput=calculate
  calculate()
 })()
-</script></html>
+</script><style>
+footer{margin-top:74px;padding-top:40px;position:relative;background:radial-gradient(ellipse at 12% 0,#11425755,transparent 53%)}
+footer:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,#67f6eb,#7b8eff,#bf84ff55)}
+.footLinks{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;padding:0 18px 28px}
+footer a{display:block;text-decoration:none;padding:7px 0;color:#cad5ec}
+footer a:hover,footer a:focus-visible{color:#78ffef;text-decoration:underline}
+footer .tag{display:block;margin:12px 0}
+footer p{max-width:250px;margin:4px 0}
+.footEnd{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff26;font-size:14px;gap:12px;padding:18px}
+#leave{width:min(470px,92vw);padding:clamp(20px,4vw,34px);background:radial-gradient(ellipse at top left,#193951,#101530 65%);border-color:#73c7ef88}
+#leave header button,#stay{background:transparent;color:white;border:1px solid #ffffff36}
+#leave h2{font-size:clamp(28px,4vw,38px);line-height:1.08}
+#leave .cta{margin-bottom:6px}
+#leave .secondary{display:block;padding:12px 0;text-align:center}
+#stay{width:100%;margin:4px 0 0}
+@media(max-width:850px){.footLinks{grid-template-columns:1fr 1fr}.footLinks>div:first-child{grid-column:1/-1}.footLinks p{max-width:none}}
+@media(max-width:480px){.footLinks{padding:0 4px 22px;gap:12px}.footEnd{padding:14px 4px;font-size:12px}.footLinks a{padding:10px 0;font-size:15px}}
+</style>
+<footer>
+<div class="footLinks">
+<div><a href="/"><strong>LIV<em>8</em> AI</strong></a><p>AI teams built around your business, powered by HighLevel.</p></div>
+<div><span class="tag">AI TEAMS</span><a href="#demo">Try the demo</a><a href="#paths">Compare options</a><a href="#pricing">Pricing</a><a href="#builder">Build my team</a></div>
+<div><span class="tag">EXPLORE</span><a href="/">Home</a><a href="/portfolio">Portfolio</a><a href="/launchpad">Founder’s Launchpad</a><a href="/support">Support</a></div>
+<div><span class="tag">CONNECT</span><a href="/book-a-call">Book a call ↗</a><a href="/affiliate">Become an affiliate</a><a href="https://liv8.pushlapgrowth.com/login" rel="noopener" target="_blank">Affiliate login ↗</a></div>
+</div>
+<div class="footEnd"><span>© <span id="copyright">2026</span> LIV8 AI. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<dialog id="leave" aria-labelledby="leaveTitle" aria-describedby="leaveCopy">
+<header><span class="tag">FREE TEAM PLAN</span><button id="closeLeave" aria-label="Close offer" autofocus>✕</button></header>
+<h2 id="leaveTitle">What would you take <em>off your plate first?</em></h2>
+<p id="leaveCopy">Pick the task that eats up your day. Get a suggested AI team and download your plan without entering an email.</p>
+<a class="cta" href="#builder">Build my free plan →</a>
+<a class="secondary" href="/book-a-call">Talk it through on a call ↗</a>
+<button id="stay">Keep browsing</button>
+</dialog>
+<script>
+(()=>{
+ const popup=document.getElementById('leave'),key='liv8.aiTeam.exit.v1'
+ document.getElementById('copyright').textContent=new Date().getFullYear()
+ let done=false,peak=0,started=Date.now(),lastY=0,lastTime=0
+ try{done=sessionStorage.getItem(key)==='1'}catch{}
+ function suppress(){done=true;try{sessionStorage.setItem(key,'1')}catch{}}
+ function offer(){
+  if(done||document.hidden||Date.now()-started<8000||document.querySelector('dialog[open]')||document.activeElement?.matches('input,select,textarea,[contenteditable]'))return
+  popup.showModal()
+  suppress()
+ }
+ document.getElementById('closeLeave').onclick=document.getElementById('stay').onclick=()=>popup.close()
+ popup.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>popup.close()))
+ popup.addEventListener('click',e=>{
+  const r=popup.getBoundingClientRect()
+  if(e.target===popup&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))popup.close()
+ })
+ document.querySelectorAll('a[href*="/book-a-call"],#save').forEach(a=>a.addEventListener('click',suppress))
+ document.documentElement.addEventListener('mouseleave',e=>{
+  if(e.clientY<=0&&!e.relatedTarget&&!e.buttons&&matchMedia('(any-hover:hover)').matches)offer()
+ })
+ window.addEventListener('touchstart',e=>{
+  lastY=e.touches.length===1?e.touches[0].clientY:0
+  lastTime=Date.now()
+  peak=scrollY
+ },{passive:true})
+ window.addEventListener('touchend',e=>{
+  if(lastY&&peak>innerHeight&&scrollY<innerHeight*.65&&Date.now()-lastTime<550&&e.changedTouches[0].clientY-lastY>130)offer()
+  lastY=0
+ },{passive:true})
+})()
+</script>
+</html>
