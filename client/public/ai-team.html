@@ -6,8 +6,9 @@
 <article><div><span class="tag">MANAGED AI EMPLOYEES</span><h1>Keep working.<br><em>We’ll catch the next lead.</em></h1><p>When you’re on a job, with a client or home for dinner, your AI team can answer questions, book appointments and keep your CRM updated. You get the decisions that need you.</p><a class="cta" href="#builder">See who I should hire first →</a><small>Free team plan · No email required</small></div>
 <div class="card featured"><span class="tag">HOW THE PAIR WORKS · EXAMPLE</span><h2>“Can I get an estimate Friday?”</h2><hr><b>6:12 PM　AI receptionist</b><p>“Sure. What’s the ZIP code and what work do you need?”</p><b>6:14 PM　Booking coordinator</b><p>Checks the service area and calendar. Offers two open times and confirms the customer’s choice.</p><hr><b>Your morning summary</b><br>Friday at 10 AM · Kitchen estimate<br>Owner review needed for rush pricing.</div></article>
 <section><div class="card"><span class="tag">01 / STARTER</span><h2>$197 <small style="display:inline;font-size:16px">/ month</small></h2>One AI employee for your biggest bottleneck.<p>First 10 new Starter customers get $99 off month one. Pay <b>$98</b>, then $197 monthly.</p><a href="#builder" data-size="1">Start with one →</a></div>
-<div class="card featured"><span class="tag">02 / RECOMMENDED PAIR</span><h2>$297 / month</h2>Two AI employees with a shared handoff.<p>Pair lead response with booking or choose two other roles. <b>$100 more per month</b> than Starter.</p><a href="#builder" data-size="2">Build my pair →</a></div></section>
-<h2>We learn your business. You approve the work.</h2><p>Bring your website, service guide or a few answers. We map the handoff, train your team on approved information and test real scenarios with you before launch. Each month we review missed questions and tune the answers. Voice, messaging and other usage costs are scoped separately. Three to five roles get a custom quote.</p>
+<div class="card featured"><span class="tag">02 / RECOMMENDED PAIR</span><h2>$297 / month</h2>Two AI employees with a shared handoff.<p>Pair lead response with booking or choose two other roles. <b>$100 more per month</b> than Starter.</p><a href="#builder" data-size="2">Build my pair →</a></div><div class="card featured"><span class="tag">03 / FULL TEAM</span><h2>$997 / month</h2><strong>Up to 15 AI agents</strong><p>Connect sales, service and operations. Start with the roles you need today and add more as you grow, up to 15 for one monthly base price.</p><a href="#builder" data-size="15">Plan my full team →</a></div>
+<div class="card"><span class="tag">04 / 16+ AGENTS</span><h2>Custom quote</h2><p>Need more than 15 agents? Book a call to walk us through your teams, workload and integrations. After the call, we’ll put together a custom proposal with roles and pricing.</p><a class="cta" href="https://www.liv8ai.com/book-a-call">Book a custom quote call →</a></div></section>
+<h2>We learn your business. You approve the work.</h2><p>Bring your website, service guide or a few answers. We map the handoff, train your team on approved information and test real scenarios with you before launch. Each month we review missed questions and tune the answers. Voice, messaging and other usage costs are scoped separately. </p>
 <form id="builder"><span class="tag">FREE TEAM PLANNER</span><h2>Where does the work pile up?</h2>
 <div class="grid"><label>What do you sell?<input id="offer" placeholder="Roof repairs in Tampa" maxlength="160"></label><label>Business website (optional, for review)<input id="site" placeholder="yourcompany.com" maxlength="180"></label>
 <label>People on your team today<input id="now" type="number" min="0" max="10000" value="1"></label><label>Target team size, including you<input id="goal" type="number" min="1" max="10000" value="3"></label>
@@ -18,7 +19,7 @@
 <label>Approved offers, pricing, FAQs and hours<textarea id="facts" maxlength="4000"></textarea></label>
 <label>When should a person take over, and who?</label><input id="human" aria-label="Handoff" maxlength="250" placeholder="Send exceptions to the owner">
 <label>Import a plain text guide locally (.txt, up to 4,000 characters)<input type="file" id="file" accept=".txt"></label><small id="notice">Only use public business information. Keep customer records and passwords out.</small></details>
-<hr><div class="grid"><label>AI roles to start with<select id="size"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Cost per human hour ($, including benefits)<input type="number" id="rate" value="25" min="0" max="10000" step=".01"></label></div>
+<hr><div class="grid"><label>AI roles to start with<select id="size"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option value="16">16+ (custom quote)</option></select></label><label>Cost per human hour ($, including benefits)<input type="number" id="rate" value="25" min="0" max="10000" step=".01"></label></div>
 <div class="card featured"><span class="tag">YOUR HIRING PLAN</span><div id="plan" aria-live="polite"></div></div>
 <p>Full-time comparison uses 40 hours × 52 weeks ÷ 12 per additional hire. AI covers specific tasks. It cannot replace every duty of a full-time employee.</p>
 <button type="button" id="save">Download my plan & onboarding questions ↓</button>
@@ -30,16 +31,29 @@ const jobs=[
 ['Booking coordinator','Check availability, confirm a slot and record it.','Which appointments can be booked, and when?'],
 ['Follow-up specialist','Track open quotes and flag the next permitted follow-up.','When should follow-up stop?'],
 ['Support specialist','Resolve common questions and route exceptions.','Which questions need a human?'],
-['Operations assistant','Update CRM notes and prepare an owner digest.','Which decisions belong in your daily summary?']]
+['Operations assistant','Update CRM notes and prepare an owner digest.','Which decisions belong in your daily summary?'],
+['Lead qualifier','Identify fit and route qualified inquiries.','What makes a prospect eligible?'],
+['Client onboarding coordinator','Collect missing onboarding items.','Which documents do new clients need?'],
+['Retention specialist','Flag customers due for renewal.','When do renewals start?'],
+['Review coordinator','Prepare feedback requests after service.','What counts as a completed job?'],
+['Content planner','Draft a weekly editorial calendar.','Which topics are approved?'],
+['Social media assistant','Prepare posts for review.','Which channels matter most?'],
+['Email assistant','Draft campaigns for opted-in lists.','Which audiences have opted in?'],
+['Recruiting coordinator','Schedule candidate conversations.','Who conducts interviews?'],
+['Reporting analyst','Summarize pipeline trends.','Which metrics matter most?'],
+['Executive assistant','Prioritize decisions across teams.','What requires immediate attention?']]
 el('priority').innerHTML=el('pain').innerHTML
 function choices(){const i=el('pain').selectedIndex;for(const o of el('priority').options)o.disabled=o.index===i
 if(el('priority').selectedIndex===i)el('priority').selectedIndex=i===0?1:0
 el('question').textContent=jobs[i][2];el('rule').value=''}
 choices()
-function roles(){return [...new Set([el('pain').selectedIndex,el('priority').selectedIndex,0,1,2,3,4])].slice(0,+val('size'))}
+function roles(){return [...new Set([el('pain').selectedIndex,el('priority').selectedIndex,...jobs.keys()])].slice(0,+val('size')>15?2:+val('size'))}
 function render(){
 const n=+val('size'),gap=Math.max(0,+val('goal')- +val('now')),cost=Math.round(gap*+val('rate')*40*52/12)
-el('plan').textContent='\n'+(val('offer')||'Your business')+'\n\n'+roles().map((i,k)=>(k+1)+'. '+jobs[i][0]+' — '+jobs[i][1]).join('\n\n')+'\n\nLIV8 monthly base • '+(['','$197 ($98 introductory month if eligible)','$297'][n]||'Custom quote')+'\n'+gap+' additional full-time hires • $'+cost.toLocaleString('en-US')+'/month'
+const custom=n>15
+el('book').textContent=custom?'Book a custom quote call →':'Book a team design call →'
+el('book').className=custom?'cta':''
+el('plan').textContent=(custom?'16+ agents · Two priorities for your call':n+' suggested role'+(n===1?'':'s'))+'\n'+(val('offer')||'Your business')+(custom?'\n\nBook a call at https://www.liv8ai.com/book-a-call for a custom quote.':'')+'\n\n'+roles().map((i,k)=>(k+1)+'. '+jobs[i][0]+' — '+jobs[i][1]).join('\n\n')+(custom?'':'\n\nLIV8 monthly base • ')+(['','$197 ($98 introductory month if eligible)','$297'][n]||(custom?'':'$997 · Full Team (up to 15 agents)'))+'\n'+gap+' additional full-time hires • $'+cost.toLocaleString('en-US')+'/month'
 }
 el('builder').oninput=e=>{if(e.target.id==='pain')choices();render()}
 el('builder').onsubmit=e=>e.preventDefault()
