@@ -15,6 +15,7 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Navbar />
       <main>
+        <a href="/ai-team.html" className="block pt-28 pb-5 px-6 text-center font-semibold bg-cyan-950 text-cyan-100 hover:text-white">Meet your AI receptionist and booking coordinator · $297/month · Build your free team plan →</a>
         <Hero />
         <section className="max-w-7xl mx-auto px-6 py-10" aria-label="Founder’s Launchpad">
           <div className="rounded-2xl border border-cyan-400/30 bg-cyan-950/20 p-8 flex flex-wrap items-center justify-between gap-6">
