@@ -7,22 +7,25 @@ html{background:#050711;scroll-behavior:smooth;scroll-padding-top:24px}body{max-
 </style>
 <style>
 dialog{width:min(960px,96vw);max-height:94dvh;padding:16px;border:1px solid #6575ab;border-radius:22px;background:#0b1021;color:white;box-shadow:0 18px 100px #171748}dialog::backdrop{background:#020514e8;backdrop-filter:blur(12px)}dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px}dialog button{width:auto;margin:0;padding:8px 14px}video{width:100%;display:block;max-height:65dvh;aspect-ratio:16/9;background:black;margin:14px auto;border-radius:12px}body:has(dialog[open]){overflow:hidden}.watch{width:auto;padding:15px 21px}.watch span{font-size:13px;margin-left:9px}.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 36px}.cases div{padding:18px;border-left:2px solid #9581ff;background:linear-gradient(105deg,#25224b90,transparent)}.cases b{display:block;margin-bottom:7px}#options .card{display:flex;flex-direction:column}#options .cta{margin-top:auto}.intro{padding-top:34px}.intro p{max-width:810px} @media(max-width:780px){.cases{grid-template-columns:1fr}.watch{width:100%}}
-</style><nav><a href="https://www.liv8ai.com"><strong>LIV<em>8</em> AI</strong></a><div class="navlinks"><a href="#paths">Plans</a><a href="#builder">Build my team ↗</a></div></nav>
-<article><div><span class="tag"><i class="dot"></i> LIV8 AI × HIGHLEVEL</span><h1>While you’re with a client, <em>who’s helping the next one?</em></h1><p>A lead texts during a job. A quote expires in your inbox. Suddenly it’s 9 PM and you’re still catching up. We build a team in HighLevel to handle the routine work and bring decisions back to you.</p><button class="watch">▶　Learn More <span>1:26</span></button><small>Watch HighLevel Managed Agents in action.</small><a href="#demo">Try a customer request ↓</a></div>
+.stage .tabs,.cost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cost{gap:24px;align-items:center}.cost h2{margin-bottom:0}.cost input{margin-bottom:0}@media(max-width:740px){.cost{grid-template-columns:1fr;gap:14px}.stage .tabs button{font-size:12px}}</style><nav><a href="https://www.liv8ai.com"><strong>LIV<em>8</em> AI</strong></a><div class="navlinks"><a href="#paths">Plans</a><a href="#builder">Build my team ↗</a></div></nav>
+<article><div><span class="tag"><i class="dot"></i> LIV8 AI × HIGHLEVEL</span><h1>You close at 5.<br><em>Who answers at 7?</em></h1><p>You’re at dinner when the phone rings. Is it a routine booking, a customer who needs help tonight or a question that can wait? We build a HighLevel team that answers after hours and alerts the right person when it matters.</p><button class="watch">▶　Learn More <span>1:26</span></button><small>Watch HighLevel Managed Agents in action.</small><a href="#demo">Try a customer request ↓</a></div>
 <dialog id="film" aria-labelledby="filmTitle"><header><strong id="filmTitle">HighLevel Managed Agents</strong><button id="dismiss">Close ×</button></header><video playsinline controls preload="none" src="/highlevel-overview.mp4"></video><a href="/highlevel-overview.mp4" target="_blank" rel="noopener">Open video separately ↗</a></dialog>
 <div class="stage" id="demo"><header><span><i class="dot"></i> INTERACTIVE DEMO</span><span>LIV8 / AI</span></header>
 <canvas id="wave" width="1080" height="360" aria-hidden="true"></canvas>
-<div class="tabs"><button aria-pressed="true">Booking</button><button aria-pressed="false">Follow-up</button><button aria-pressed="false">Support</button></div>
+<div class="tabs"><button aria-pressed="true">After hours</button><button aria-pressed="false">Price change</button><button aria-pressed="false">Booking</button><button aria-pressed="false">Follow-up</button><button aria-pressed="false">Support</button><button aria-pressed="false">Alerts</button></div>
 <div id="events" aria-live="polite"></div>
 <div class="actions"><button id="yes">Approve</button><button id="no">Take over</button></div>
 <small>Simulation only · No messages or bookings are sent.</small></div></article>
-<div class="intro"><span class="tag">WHAT WE BUILD</span><h2>Start with the work <em>that keeps slipping.</em></h2><p>We connect the right roles to your inbox, calendar and CRM. You decide what can happen automatically and what needs a person’s approval.</p></div>
-<div class="cases"><div><b>Home services</b>On a roof when a lead texts? Check the ZIP code, collect job details and offer an estimate slot.</div>
-<div><b>Salons & studios</b>Last-minute cancellation? Offer the opening to opted-in clients and confirm the new booking.</div>
-<div><b>Sales & real estate</b>Quote or showing gone quiet? Follow up, record the reply and flag price questions for your team.</div>
-<div><b>Online stores</b>Another “Where’s my order?” Check tracking and send an update. Route refund decisions to a manager.</div>
-<div><b>Coaches & consultants</b>New client signed? Send the welcome email, collect intake answers and book the kickoff.</div>
-<div><b>Local brands & creators</b>No posts ready for next week? Turn this month’s offers into a content calendar and drafts for approval.</div></div>
+<div class="intro"><span class="tag">AFTER-HOURS COVERAGE</span><h2>What would it cost to <em>stay open later?</em></h2><p>Try covering 5–9 PM, Monday through Friday. Change the hours and your hourly staffing cost to see your own estimate.</p></div>
+<div class="card featured cost"><label>Extra hours per week<input id="hours" type="number" min="0" max="168" step="any" value="20"></label><label>Staffing cost per hour ($)<input id="hourly" type="number" min="0" step="any" value="25"></label><div><span class="tag">ESTIMATED STAFFING COST</span><h2 id="estimate" aria-live="polite">$2,167/month</h2></div></div>
+<small>Weekly hours × hourly cost × 52 ÷ 12. This estimates staff time only. <a href="#pricing">Managed plans start at $197/month</a>. Phone setup, call volume and usage affect your quote. Your staff still handles exceptions.</small>
+<div class="intro"><span class="tag">WHAT WE BUILD</span><h2>What else falls through <em>on a busy day?</em></h2><p>Choose what the team handles, what triggers an immediate alert and what can wait for your morning recap.</p></div>
+<div class="cases"><div><b>HVAC & home services</b>Who answers while you’re on a job? Capture the issue and ZIP code, offer an open slot or alert the on-call tech.</div>
+<div><b>Accounting & professional services</b>Still chasing documents? Remind clients what’s missing and tell the reviewer when a file is ready.</div>
+<div><b>Real estate & sales</b>What if a buyer replies while you’re showing a home? Offer a tour time and send you the buyer’s questions.</div>
+<div><b>Salons & studios</b>Who fills a last-minute cancellation? Contact the waitlist with permission and confirm the new booking.</div>
+<div><b>Retail & online stores</b>Changed a price? Prepare matching edits for your connected website and quote templates, then notify sales after approval.</div>
+<div><b>Coaches & local brands</b>Launching a new offer next week? Prepare the signup page, email and social posts together for review.</div></div>
 <div class="intro"><span class="tag">HOW IT WORKS</span><h2>HighLevel runs the software.<br><em>We build your process.</em></h2><p>On a call, we map one customer journey from first message to final follow-up. We use your policies and examples to configure HighLevel Managed Agents, connect the tools they need and test exceptions with your staff before launch.</p><button class="watch">▶　Learn More <span>HighLevel · 1:26</span></button></div>
 <div class="intro" id="paths"><span class="tag">TWO WAYS TO WORK WITH LIV8</span><h2>Who runs it after launch?</h2></div>
 <section id="options"><div class="card featured"><span class="tag">MANAGED BY LIV8</span><h2>We keep it running.</h2><b>From $197/month</b><p>We build and monitor your agents. Every month we review results, fix missed responses and update workflows, knowledge and HighLevel snapshots as needed.</p><p>For a social media role, we produce a fresh batch of posts each month. For sales, we review unanswered leads and refine follow-ups. We agree on volume and approvals before launch.</p><a class="cta" href="#pricing">Compare managed plans ↓</a></div>
@@ -35,7 +38,7 @@ dialog{width:min(960px,96vw);max-height:94dvh;padding:16px;border:1px solid #657
 <form id="builder"><span class="tag">FREE TEAM PLANNER</span><h2>Where does the work pile up?</h2>
 <label>Who will manage your team?<select id="mode"><option value="managed">LIV8 manages it monthly</option><option value="self">My team takes over after setup</option></select></label><div class="grid"><label>What do you sell?<input id="offer" placeholder="Roof repairs in Tampa" maxlength="160"></label><label>Business website (optional, for review)<input id="site" placeholder="yourcompany.com" maxlength="180"></label>
 <label>People on your team today<input id="now" type="number" min="0" max="10000" value="1"></label><label>Target team size, including you<input id="goal" type="number" min="1" max="10000" value="3"></label>
-<label>Biggest problem<select id="pain"><option>Slow replies</option><option>Scheduling back and forth</option><option>Quotes going cold</option><option>Repeated support questions</option><option>Admin overload</option><option>Inconsistent social content</option></select></label>
+<label>Biggest problem<select id="pain"><option>Missed calls & slow replies</option><option>Scheduling back and forth</option><option>Quotes going cold</option><option>Repeated support questions</option><option>Missed alerts & admin overload</option><option>Inconsistent social content</option></select></label>
 <label>Next priority<select id="priority"></select></label></div>
 <label id="question"></label><input id="rule" maxlength="350" aria-labelledby="question">
 <details><summary>Teach the team your rules</summary>
@@ -50,11 +53,11 @@ dialog{width:min(960px,96vw);max-height:94dvh;padding:16px;border:1px solid #657
 <script>
 const el=id=>document.getElementById(id),val=id=>el(id).value.trim()
 const jobs=[
-['AI receptionist','Answer approved questions and capture the request.','What makes a new inquiry a good fit?'],
+['AI receptionist','Answer after-hours inquiries, capture details and route urgent calls.','Which calls should reach a person immediately?'],
 ['Booking coordinator','Check availability, confirm a slot and record it.','Which appointments can be booked, and when?'],
 ['Follow-up specialist','Track open quotes and flag the next permitted follow-up.','When should follow-up stop?'],
 ['Support specialist','Resolve common questions and route exceptions.','Which questions need a human?'],
-['Operations assistant','Update CRM notes and prepare an owner digest.','Which decisions belong in your daily summary?'],
+['Operations assistant','Send priority alerts and summarize routine CRM updates.','Who gets an instant alert and what can wait until morning?'],
 ['Lead qualifier','Identify fit and route qualified inquiries.','What makes a prospect eligible?'],
 ['Client onboarding coordinator','Collect missing onboarding items.','Which documents do new clients need?'],
 ['Retention specialist','Flag customers due for renewal.','When do renewals start?'],
@@ -115,9 +118,12 @@ function draw(t){
 }
 draw(0)
 const cases=[
+['HVAC call · 7:08 PM','“Our AC stopped cooling. Can someone come tonight?”','Call answered','Service area confirmed. The caller wants tonight’s on-call technician.','Alert the technician for a callback?','Send alert','Technician alerted','The on-call tech gets the address and callback number. You’ll get an update when they accept.','Call details saved for you. No visit promised.'],
+['Owner update · 4:30 PM','“Our service fee goes up to $99 on Monday.”','Price check','The website and quote template still say $89. Both edits are ready for review.','Schedule both changes for Monday?','Approve updates','Updates scheduled','The connected site and quote template will change Monday. Sales gets a heads-up now. Existing quotes stay unchanged.','Drafts saved for review. Current prices stay in place.'],
 ['Text · 6:12 PM','“Can I get an estimate Friday before you open?”','Calendar checked','Friday at 8 AM is free, one hour before opening.','Allow an early visit?','Approve 8 AM','Booked · Friday 8 AM','Confirmation text sent. Calendar and CRM updated.','Early visit held for review. No appointment booked.'],
 ['Email · 9:40 AM','“Is the quote you sent last week still good?”','Quote retrieved','The price expired yesterday. A reply is drafted at the original rate.','Extend the quote for 48 hours?','Extend quote','Follow-up scheduled','Updated quote emailed. Reminder set for tomorrow unless the customer replies.','Sales notified to review pricing. No email sent.'],
-['Chat · 2:06 PM','“My order arrived damaged. Can you help?”','Order matched','Photo received. A replacement is in stock but requires manager approval.','Authorize a free replacement?','Approve replacement','Replacement requested','Fulfillment notified. Customer sent a status update and ticket number.','Support lead alerted. The ticket includes the photo and order history.']]
+['Chat · 2:06 PM','“My order arrived damaged. Can you help?”','Order matched','Photo received. A replacement is in stock but requires manager approval.','Authorize a free replacement?','Approve replacement','Replacement requested','Fulfillment notified. Customer sent a status update and ticket number.','Support lead alerted. The ticket includes the photo and order history.'],
+['Accounting firm · 3:45 PM','“I just uploaded the last document. Are we all set?”','Checklist updated','All requested files are in. A partner still needs to review them before tomorrow’s deadline.','Notify the partner now?','Notify partner','Partner notified','The partner gets a secure task link. The client receives a receipt without a promise of approval.','Review assigned to you. No client message sent.']]
 const paths=['M3 4h18v13H9l-6 4z M7 9h10 M7 13h6','M12 2l-9 12h8l-1 8 11-13h-9z','M4 21v-3a8 6 0 0116 0v3 M16 6a4 4 0 11-8 0 4 4 0 018 0','M4 12l5 5L20 6']
 const row=(i,title,body)=>'<div class="event"><span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg></span><div><b>'+title+'</b>'+body+'</div></div>'
 const tabs=[...document.querySelectorAll('.tabs button')],yes=document.querySelector('#yes'),no=document.querySelector('#no')
@@ -142,5 +148,15 @@ video.play().catch(()=>{})
 document.querySelector('#dismiss').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog&&e.target.getBoundingClientRect().top>e.clientY)dialog.close()}
 dialog.onclose=()=>video.pause()
+})()
+</script><script>
+(()=>{
+ const hours=document.querySelector('#hours'),rate=document.querySelector('#hourly'),output=document.querySelector('#estimate')
+ function calculate(){
+ const h=hours.valueAsNumber,r=rate.valueAsNumber,total=h*r*52/12
+ output.textContent=Number.isFinite(total)&&h>=0&&h<=168&&r>=0?'$'+Math.round(total).toLocaleString('en-US')+'/month':'Enter 0–168 hours and a valid hourly cost.'
+ }
+ hours.oninput=rate.oninput=calculate
+ calculate()
 })()
 </script></html>
