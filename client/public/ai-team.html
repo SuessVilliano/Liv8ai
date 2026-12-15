@@ -7,7 +7,15 @@ html{background:#050711;scroll-behavior:smooth;scroll-padding-top:24px}body{max-
 </style>
 <style>
 dialog{width:min(960px,96vw);max-height:94dvh;padding:16px;border:1px solid #6575ab;border-radius:22px;background:#0b1021;color:white;box-shadow:0 18px 100px #171748}dialog::backdrop{background:#020514e8;backdrop-filter:blur(12px)}dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px}dialog button{width:auto;margin:0;padding:8px 14px}video{width:100%;display:block;max-height:65dvh;aspect-ratio:16/9;background:black;margin:14px auto;border-radius:12px}body:has(dialog[open]){overflow:hidden}.watch{width:auto;padding:15px 21px}.watch span{font-size:13px;margin-left:9px}.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 36px}.cases div{padding:18px;border-left:2px solid #9581ff;background:linear-gradient(105deg,#25224b90,transparent)}.cases b{display:block;margin-bottom:7px}#options .card{display:flex;flex-direction:column}#options .cta{margin-top:auto}.intro{padding-top:34px}.intro p{max-width:810px} @media(max-width:780px){.cases{grid-template-columns:1fr}.watch{width:100%}}
-.stage .tabs,.cost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cost{gap:24px;align-items:center}.cost h2{margin-bottom:0}.cost input{margin-bottom:0}@media(max-width:740px){.cost{grid-template-columns:1fr;gap:14px}.stage .tabs button{font-size:12px}}</style><nav id="top"><a href="https://www.liv8ai.com"><strong>LIV<em>8</em> AI</strong></a><div class="navlinks"><a href="#paths">Plans</a><a href="#builder">Build my team ↗</a></div></nav>
+.stage .tabs,.cost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cost{gap:24px;align-items:center}.cost h2{margin-bottom:0}.cost input{margin-bottom:0}@media(max-width:740px){.cost{grid-template-columns:1fr;gap:14px}.stage .tabs button{font-size:12px}}@media(pointer:coarse),(max-width:870px){
+ html{scroll-behavior:auto}
+ #wave{filter:none}
+ .event{animation:none}
+ button:hover,.cta:hover{transform:none;box-shadow:none}
+ dialog::backdrop{backdrop-filter:none}
+ input,select,textarea{font-size:16px}
+}
+</style><nav id="top"><a href="https://www.liv8ai.com"><strong>LIV<em>8</em> AI</strong></a><div class="navlinks"><a href="#paths">Plans</a><a href="#builder">Build my team ↗</a></div></nav>
 <article><div><span class="tag"><i class="dot"></i> LIV8 AI × HIGHLEVEL</span><h1>You close at 5.<br><em>Who answers at 7?</em></h1><p>You’re at dinner when the phone rings. Is it a routine booking, a customer who needs help tonight or a question that can wait? We build a HighLevel team that answers after hours and alerts the right person when it matters.</p><button class="watch">▶　Learn More <span>1:26</span></button><small>Watch HighLevel Managed Agents in action.</small><a href="#demo">Try a customer request ↓</a></div>
 <dialog id="film" aria-labelledby="filmTitle"><header><strong id="filmTitle">HighLevel Managed Agents</strong><button id="dismiss">Close ×</button></header><video playsinline controls preload="none" src="/highlevel-overview.mp4"></video><a href="/highlevel-overview.mp4" target="_blank" rel="noopener">Open video separately ↗</a></dialog>
 <div class="stage" id="demo"><header><span><i class="dot"></i> INTERACTIVE DEMO</span><span>LIV8 / AI</span></header>
@@ -113,10 +121,29 @@ function draw(t){
  }ctx.stroke()
  }
  }
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&canvas.getBoundingClientRect().bottom>0)requestAnimationFrame(draw)
- else if(canvas.getBoundingClientRect().bottom<=0)window.addEventListener('scroll',()=>requestAnimationFrame(draw),{once:true})
+ if(running)frame=requestAnimationFrame(draw)
 }
+const still=matchMedia('(pointer:coarse), (max-width:870px), (prefers-reduced-motion: reduce)')
+let running=false,visible=false,frame=0
 draw(0)
+function syncWave(){
+ const next=visible&&!still.matches&&!document.hidden&&!document.querySelector('dialog[open]')
+ if(next===running)return
+ running=next
+ if(running)frame=requestAnimationFrame(draw)
+ else cancelAnimationFrame(frame)
+}
+if(typeof IntersectionObserver!=='undefined'){
+ new IntersectionObserver(entries=>{visible=entries[entries.length-1].isIntersecting;syncWave()}).observe(canvas)
+ still.addEventListener?.('change',syncWave)
+ document.addEventListener('visibilitychange',syncWave)
+ const dialogs=new MutationObserver(syncWave)
+ document.querySelectorAll('dialog').forEach(d=>dialogs.observe(d,{attributes:true,attributeFilter:['open']}))
+ document.addEventListener('DOMContentLoaded',()=>{
+  const leave=document.getElementById('leave')
+  if(leave)dialogs.observe(leave,{attributes:true,attributeFilter:['open']})
+ })
+}
 const cases=[
 ['HVAC call · 7:08 PM','“Our AC stopped cooling. Can someone come tonight?”','Call answered','Service area confirmed. The caller wants tonight’s on-call technician.','Alert the technician for a callback?','Send alert','Technician alerted','The on-call tech gets the address and callback number. You’ll get an update when they accept.','Call details saved for you. No visit promised.'],
 ['Owner update · 4:30 PM','“Our service fee goes up to $99 on Monday.”','Price check','The website and quote template still say $89. Both edits are ready for review.','Schedule both changes for Monday?','Approve updates','Updates scheduled','The connected site and quote template will change Monday. Sales gets a heads-up now. Existing quotes stay unchanged.','Drafts saved for review. Current prices stay in place.'],
@@ -216,13 +243,29 @@ footer p{max-width:250px;margin:4px 0}
  document.documentElement.addEventListener('mouseleave',e=>{
   if(e.clientY<=0&&!e.relatedTarget&&!e.buttons&&matchMedia('(any-hover:hover)').matches)offer()
  })
+ let pending=false,timer
+ function cancelOffer(){pending=false;clearTimeout(timer)}
+ function settle(){
+  if(!pending)return
+  clearTimeout(timer)
+  timer=setTimeout(()=>{
+   pending=false
+   if(scrollY>=0&&scrollY<innerHeight*.35)offer()
+  },1100)
+ }
+ window.addEventListener('scroll',settle,{passive:true})
+ window.addEventListener('touchcancel',cancelOffer,{passive:true})
  window.addEventListener('touchstart',e=>{
+  cancelOffer()
   lastY=e.touches.length===1?e.touches[0].clientY:0
   lastTime=Date.now()
   peak=scrollY
  },{passive:true})
  window.addEventListener('touchend',e=>{
-  if(lastY&&peak>innerHeight&&scrollY<innerHeight*.65&&Date.now()-lastTime<550&&e.changedTouches[0].clientY-lastY>130)offer()
+  if(!done&&lastY&&peak>innerHeight&&scrollY<innerHeight*.65&&Date.now()-lastTime<550&&e.changedTouches[0].clientY-lastY>130){
+   pending=true
+   settle()
+  }
   lastY=0
  },{passive:true})
 })()
