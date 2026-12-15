@@ -38,69 +38,128 @@ dialog{width:min(960px,96vw);max-height:94dvh;padding:16px;border:1px solid #657
 <div class="intro" id="paths"><span class="tag">TWO WAYS TO WORK WITH LIV8</span><h2>Who runs it after launch?</h2></div>
 <section id="options"><div class="card featured"><span class="tag">MANAGED BY LIV8</span><h2>We keep it running.</h2><b>From $197/month</b><p>We build and monitor your agents. Every month we review results, fix missed responses and update workflows, knowledge and HighLevel snapshots as needed.</p><p>For a social media role, we produce a fresh batch of posts each month. For sales, we review unanswered leads and refine follow-ups. We agree on volume and approvals before launch.</p><a class="cta" href="#pricing">Compare managed plans ↓</a></div>
 <div class="card"><span class="tag">SELF-MANAGED</span><h2>We build it. You run it.</h2><b>One-time setup fee · Quoted after a call</b><p>We configure your agents, test the process and train your team. You get the setup guide and take over monitoring, content and updates.</p><p>After handoff, pay for your HighLevel CRM subscription and applicable usage. No monthly LIV8 management fee.</p><a class="cta" href="https://www.liv8ai.com/book-a-call">Book a setup call →</a><a href="#builder" id="self">Plan a self-managed team ↓</a></div></section>
-<div class="intro" id="pricing"><span class="tag">MANAGED BY LIV8</span><h2>Choose your monthly team.</h2></div>
-<section><div class="card"><span class="tag">01 / STARTER</span><h2>$197 <small style="display:inline;font-size:16px">/ month</small></h2>One AI employee for your biggest bottleneck.<p>First 10 new Starter customers get $99 off month one. Pay <b>$98</b>, then $197 monthly.</p><a href="#builder" data-size="1">Start with one →</a></div>
-<div class="card featured"><span class="tag">02 / RECOMMENDED PAIR</span><h2>$297 / month</h2>One answers. One books.<p>Pair lead response with booking or choose two other roles. <b>$100 more per month</b> than Starter.</p><a href="#builder" data-size="2">Build my pair →</a></div><div class="card featured"><span class="tag">03 / FULL TEAM</span><h2>$997 / month</h2><strong>Up to 15 AI agents</strong><p>Connect sales, service and operations. Start with the roles you need today and add more as you grow, up to 15 for one monthly base price.</p><a href="#builder" data-size="15">Plan my full team →</a></div>
+<div class="intro" id="pricing"><span class="tag">MANAGED BY LIV8</span><h2>Pick the work. We’ll match the plan.</h2><a class="cta" href="#builder">Help me choose roles →</a></div>
+<section><div class="card"><span class="tag">01 / STARTER</span><h2>$197 <small style="display:inline;font-size:16px">/ month</small></h2>One AI employee for your biggest bottleneck.<p>First 10 new Starter customers get $99 off month one. Pay <b>$98</b>, then $197 monthly.</p><a href="#builder" data-pack="front">Try a receptionist →</a></div>
+<div class="card featured"><span class="tag">02 / RECOMMENDED PAIR</span><h2>$297 / month</h2>One answers. One books.<p>Pair lead response with booking or choose two other roles. <b>$100 more per month</b> than Starter.</p><a href="#builder" data-pack="pair">Try reception + booking →</a></div><div class="card featured"><span class="tag">03 / FULL TEAM</span><h2>$997 / month</h2><strong>Up to 15 AI agents</strong><p>Connect sales, service and operations. Start with the roles you need today and add more as you grow, up to 15 for one monthly base price.</p><a href="#builder" data-pack="team">Try a front office team →</a></div>
 <div class="card"><span class="tag">04 / 16+ AGENTS</span><h2>Custom quote</h2><p>Need more than 15 agents? Book a call to walk us through your teams, workload and integrations. After the call, we’ll put together a custom proposal with roles and pricing.</p><a class="cta" href="https://www.liv8ai.com/book-a-call">Book a custom quote call →</a></div></section>
 <h2>Included in managed plans</h2><p>Training on your approved information, CRM updates and monthly tuning are included. Voice, messaging and other usage costs are scoped separately. </p>
-<form id="builder"><span class="tag">FREE TEAM PLANNER</span><h2>Where does the work pile up?</h2>
-<label>Who will manage your team?<select id="mode"><option value="managed">LIV8 manages it monthly</option><option value="self">My team takes over after setup</option></select></label><div class="grid"><label>What do you sell?<input id="offer" placeholder="Roof repairs in Tampa" maxlength="160"></label><label>Business website (optional, for review)<input id="site" placeholder="yourcompany.com" maxlength="180"></label>
-<label>People on your team today<input id="now" type="number" min="0" max="10000" value="1"></label><label>Target team size, including you<input id="goal" type="number" min="1" max="10000" value="3"></label>
-<label>Biggest problem<select id="pain"><option>Missed calls & slow replies</option><option>Scheduling back and forth</option><option>Quotes going cold</option><option>Repeated support questions</option><option>Missed alerts & admin overload</option><option>Inconsistent social content</option></select></label>
-<label>Next priority<select id="priority"></select></label></div>
-<label id="question"></label><input id="rule" maxlength="350" aria-labelledby="question">
+<style>
+#bundles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+#bundles button,.roleBox button{width:auto;margin:0;padding:10px 14px;background:#202641;color:#e2eaff;border:1px solid #515978;font-size:14px}
+#needs,#recommendations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#needs button{text-align:left;background:#0b1123;color:white;margin:0;border:1px solid #374866;font-size:15px}
+#needs span{display:block;color:#a5b7d9;margin-top:5px;font-size:14px;font-weight:400}
+#needs button[aria-pressed=true]{background:#0c3240;border-color:#60efeb}
+#needs button[aria-pressed=true] span{color:#7ffff6}
+#needs button[aria-pressed=true] span:before{content:"✓ "}
+#result{margin:24px 0}#plan{font-size:18px;margin:12px 0 0}
+.roleBox{border:1px solid #35476b;background:#0b1328;padding:16px;border-radius:16px}
+.roleBox ul{padding-left:18px;color:#d6e1f5}
+#recommendations{margin-bottom:22px}
+#save:disabled{display:none}
+@media(max-width:660px){#needs,#recommendations{grid-template-columns:1fr}#needs button{padding:12px}#builder{padding:16px}}
+</style>
+<form id="builder"><span class="tag">FREE TEAM PLANNER</span><h2>What would you like off your plate?</h2>
+<p>Pick the work that keeps slipping. We’ll match each task to a role, show the skills we’d set up and price the team for you.</p>
+<b>Unsure where to start?</b><p>Choose a business type to load a suggested team. Switching examples replaces your selections.</p>
+<div id="bundles"></div>
+<h3>Choose or change tasks</h3><div id="needs"></div>
+<a href="#result" class="cta">Review roles & skills ↓</a>
+<div id="result" tabindex="-1" class="card featured"><span class="tag">YOUR RECOMMENDED PLAN</span><label>Who will manage your team?<select id="mode"><option value="managed">LIV8 manages it monthly</option><option value="self">My team takes over after setup</option></select></label><div id="plan" aria-live="polite"></div></div>
+<div id="recommendations"></div>
+<p>These are proposed skills. We confirm connected tools, permissions and human approvals during setup.</p>
+<div class="grid"><label>What do you sell?<input id="offer" placeholder="Roof repairs in Tampa" maxlength="160"></label><label>Business website (optional, for review)<input id="site" placeholder="yourcompany.com" maxlength="180"></label>
+</div>
 <details><summary>Teach the team your rules</summary>
 <label>Approved offers, pricing, FAQs and hours<textarea id="facts" maxlength="4000"></textarea></label>
 <label>When should a person take over, and who?</label><input id="human" aria-label="Handoff" maxlength="250" placeholder="Send exceptions to the owner">
 <label>Import a plain text guide locally (.txt, up to 4,000 characters)<input type="file" id="file" accept=".txt"></label><small id="notice">Only use public business information. Keep customer records and passwords out.</small></details>
-<hr><div class="grid"><label>AI roles to start with<select id="size"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option value="16">16+ (custom quote)</option></select></label><label>Cost per human hour ($, including benefits)<input type="number" id="rate" value="25" min="0" max="10000" step=".01"></label></div>
-<div class="card featured"><span class="tag">YOUR HIRING PLAN</span><div id="plan" aria-live="polite"></div></div>
-<p>Full-time comparison uses 40 hours × 52 weeks ÷ 12 per additional hire. AI covers specific tasks. It cannot replace every duty of a full-time employee.</p>
 <button type="button" id="save">Download my plan & onboarding questions ↓</button>
 <a id="book" href="https://www.liv8ai.com/book-a-call" target="_blank" rel="noopener">Book a team design call →</a><small>Bring your downloaded plan. Your answers stay in this browser and are not sent with the booking.</small></form>
 <script>
 const el=id=>document.getElementById(id),val=id=>el(id).value.trim()
-const jobs=[
-['AI receptionist','Answer after-hours inquiries, capture details and route urgent calls.','Which calls should reach a person immediately?'],
-['Booking coordinator','Check availability, confirm a slot and record it.','Which appointments can be booked, and when?'],
-['Follow-up specialist','Track open quotes and flag the next permitted follow-up.','When should follow-up stop?'],
-['Support specialist','Resolve common questions and route exceptions.','Which questions need a human?'],
-['Operations assistant','Send priority alerts and summarize routine CRM updates.','Who gets an instant alert and what can wait until morning?'],
-['Lead qualifier','Identify fit and route qualified inquiries.','What makes a prospect eligible?'],
-['Client onboarding coordinator','Collect missing onboarding items.','Which documents do new clients need?'],
-['Retention specialist','Flag customers due for renewal.','When do renewals start?'],
-['Review coordinator','Prepare feedback requests after service.','What counts as a completed job?'],
-['Content planner','Draft a weekly editorial calendar.','Which topics are approved?'],
-['Social media assistant','Prepare posts for review.','Which channels matter most?'],
-['Email assistant','Draft campaigns for opted-in lists.','Which audiences have opted in?'],
-['Recruiting coordinator','Schedule candidate conversations.','Who conducts interviews?'],
-['Reporting analyst','Summarize pipeline trends.','Which metrics matter most?'],
-['Executive assistant','Prioritize decisions across teams.','What requires immediate attention?']]
-el('priority').innerHTML=el('pain').innerHTML
-function choices(){const i=el('pain').selectedIndex;for(const o of el('priority').options)o.disabled=o.index===i
-if(el('priority').selectedIndex===i)el('priority').selectedIndex=i===0?1:0
-el('question').textContent=jobs[roleIndex('pain')][2];el('rule').value=''}
-choices()
-function roleIndex(id){const k=el(id).selectedIndex;return k===5?10:k}
-function roles(){return [...new Set([roleIndex("pain"),roleIndex("priority"),...jobs.keys()])].slice(0,+val('size')>15?2:+val('size'))}
-function render(){
-const n=+val('size'),gap=Math.max(0,+val('goal')- +val('now')),cost=Math.round(gap*+val('rate')*40*52/12)
-const custom=n>15,self=val("mode")==="self"
-el('book').textContent=self?'Book a setup quote call →':custom?'Book a custom quote call →':'Book a team design call →'
-el('book').className=self||custom?'cta':''
-el('plan').textContent=(self?'Self-managed • One-time setup quoted after a call. Then HighLevel CRM and applicable usage only. Your team handles updates.\n\n':'Managed by LIV8 • Monthly monitoring and updates\n\n')+(custom?'16+ agents · Two priorities for your call':n+' suggested role'+(n===1?'':'s'))+'\n'+(val('offer')||'Your business')+(custom?'\n\nBook a call at https://www.liv8ai.com/book-a-call for a custom quote.':'')+'\n\n'+roles().map((i,k)=>(k+1)+'. '+jobs[i][0]+' — '+jobs[i][1]).join('\n\n')+(self||custom?'':'\n\nLIV8 monthly base • ')+ (self?'':['','$197 ($98 introductory month if eligible)','$297'][n]||(custom?'':'$997 · Full Team (up to 15 agents)'))+'\n'+gap+' additional full-time hires • $'+cost.toLocaleString('en-US')+'/month'
+const catalog=[
+['AI Receptionist','Calls go unanswered','Answer after hours|Collect the caller’s details|Route urgent requests to the on-call person','Which calls need an immediate transfer?'],
+['Customer Support Specialist','Existing customers keep asking for help','Check order status|Answer policy questions|Open a ticket and flag refund requests','Which issues must a manager review?'],
+['Sales Representative','New leads rarely get a sales conversation','Ask about needs and timing|Match approved offers|Send qualified leads to sales with notes','What makes a lead sales-ready?'],
+['Appointment Setter','Scheduling takes too many messages','Check availability|Book or reschedule visits|Send confirmations and reminders','What hours, buffers and service areas apply?'],
+['Operations Manager','I hear about problems too late','Spot overdue tasks|Alert the responsible person|Summarize unresolved issues each morning','Which events warrant an immediate alert?'],
+['Quote Follow-up Specialist','Estimates go cold','Track unanswered quotes|Send approved follow-ups|Stop on reply or opt-out and flag expired prices','When do quotes expire?'],
+['Social Media Manager','Posting always slips','Plan the monthly calendar|Draft posts in your voice|Queue approved content for connected channels','Which channels and offers should we prioritize?'],
+['Website Coordinator','Prices or hours are out of date','Check selected pages|Prepare matching edits to pages and quote templates|Request approval before publishing','Where is the official price list?'],
+['Client Onboarding Coordinator','New clients wait for next steps','Send welcome instructions|Track missing forms|Notify the team when intake is complete','What does a complete intake include?'],
+['Dispatch Coordinator','Service requests get lost between shifts','Collect job details|Check coverage areas|Notify the assigned technician and track acceptance','What happens if nobody accepts a job?'],
+['Retention Specialist','Renewals slip through the cracks','Track renewal dates|Send eligible reminders|Escalate cancellation concerns','How early should renewal outreach start?'],
+['Reputation Manager','Reviews sit unanswered','Request feedback after service|Draft review responses|Escalate complaints privately','Who approves public replies?'],
+['Email Marketing Specialist','Campaigns stall in drafts','Segment opted-in contacts|Draft email sequences|Report engagement and honor unsubscribes','Which lists have marketing consent?'],
+['Recruiting Coordinator','Interview coordination eats up time','Acknowledge applications|Coordinate interviews|Send interviewers a daily schedule','Who conducts each interview?'],
+['Executive Assistant','My day starts with inbox cleanup','Summarize incoming requests|Prepare meeting briefs|Collect decisions awaiting sign-off','What belongs in your morning brief?'],
+['CRM Administrator','Records are messy or incomplete','Flag possible duplicates|Identify missing contact details|Queue corrections for review','Which fields must every record have?']
+]
+const bundles=[
+['HVAC & home services',[0,9]],
+['Sales & real estate',[2,3]],
+['Online stores',[1,7]],
+['Professional services',[8,4]],
+['Salons & studios',[0,3]],
+['Marketing & content',[6,12]]
+]
+const selected=new Set()
+const chips=el('needs'),answers=new Map()
+function button(parent,label,fn){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b
 }
-el('builder').oninput=e=>{if(e.target.id==='pain')choices();render()}
-el('self').onclick=()=>{el('mode').value='self';render()}
+function choose(ids){
+ selected.clear();ids.forEach(i=>selected.add(i));render()
+}
+bundles.forEach(([name,ids])=>button(el('bundles'),name,()=>choose(ids)))
+button(el('bundles'),'Clear choices',()=>choose([]))
+const buttons=catalog.map(([title,task],i)=>{
+ const b=button(chips,task,()=>{if(selected.has(i))selected.delete(i);else selected.add(i);render()})
+ const role=document.createElement('span');role.textContent=title;b.append(role);return b
+})
+function pricing(n,self){
+ if(!n)return 'Choose a task to see your recommendation.'
+ if(self)return 'Self-managed · One-time setup quoted on a call. After handoff, pay for HighLevel CRM and applicable usage only.'
+ if(n>15)return 'Custom team · Book a call for a quote covering more than 15 roles.'
+ return (n===1?'Starter · $197/month ($98 first month if eligible)':n===2?'Power Pair · $297/month':'Full Team · $997/month for up to 15 roles')+'\nManaged by LIV8. Usage costs quoted separately.'
+}
+function render(){
+ const ids=[...selected],n=ids.length,self=val('mode')==='self'
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(selected.has(i))))
+ el('plan').textContent=pricing(n,self)
+ el('recommendations').replaceChildren()
+ ids.forEach(i=>{
+  const [name,task,skills,q]=catalog[i],box=document.createElement('div')
+  box.className='roleBox'
+  const heading=document.createElement('b');heading.textContent=name;box.append(heading)
+  const ul=document.createElement('ul')
+  skills.split('|').forEach(skill=>{const li=document.createElement('li');li.textContent=skill;ul.append(li)})
+  box.append(ul)
+  const label=document.createElement('label'),input=document.createElement('input')
+  label.textContent=q;input.placeholder='Optional setup notes';input.maxLength=350;input.value=answers.get(i)||''
+  input.oninput=()=>answers.set(i,input.value);label.append(input);box.append(label)
+  button(box,'Remove '+name,()=>{selected.delete(i);render();el('result').focus()})
+  el('recommendations').append(box)
+ })
+ el('save').disabled=!n
+ el('book').textContent=self?'Book a setup call →':n>15?'Book a custom quote call →':'Book a team design call →'
+ el('book').className='cta'
+}
 el('builder').onsubmit=e=>e.preventDefault()
-document.querySelectorAll('[data-size]').forEach(a=>a.onclick=()=>{el('mode').value='managed';el('size').value=a.dataset.size;render()})
+el('mode').onchange=render
+el('self').onclick=()=>{el('mode').value='self';render()}
+document.querySelectorAll('[data-pack]').forEach(a=>a.onclick=()=>{
+ el('mode').value='managed'
+ choose({front:[0],pair:[0,3],team:[0,3,1,4]}[a.dataset.pack])
+})
 el('file').onchange=async e=>{const f=e.target.files[0];if(!f)return
 const t=f.size<=16000&&/\.txt$/i.test(f.name)?await f.text():''
 if(!t||t.length+val('facts').length+1>4000){el('notice').textContent='Choose a shorter .txt file or paste the key points.';return}
 el('facts').value=(val('facts')+'\n'+t).trim();el('notice').textContent='Added locally. Review the guide above.'}
 el('save').onclick=()=>{
 if(!el('builder').reportValidity())return
-const brief=['LIV8 AI',el('plan').textContent,'Website for review: '+val('site'),'Current / target staff: '+val('now')+' / '+val('goal'),'Hourly cost: $'+val('rate'),...roles().map((i,k)=>jobs[i][2]+' '+(k?'':val('rule'))),'Approved prices, hours and FAQ: '+val('facts'),'Human handoff: '+val('human'),'Which channels and calendars are approved?','What must never be promised?','How many inquiries arrive weekly? How many become appointments?','Which metric should improve in 30 days?','Test before launch: normal inquiry, unavailable time, unknown price, opt-out and human transfer.'].join('\n\n')
+const brief=['LIV8 AI',val('offer')||'Your business',el('plan').textContent,'Website for review: '+val('site'),...[...selected].map(i=>{const [name,task,skills,q]=catalog[i];return [name,task,...skills.split('|').map(x=>'• '+x),q+' '+(answers.get(i)||'')].join('\n')}),'Approved prices, hours and FAQ: '+val('facts'),'Human handoff: '+val('human'),'Which channels and calendars are approved?','What must never be promised?','How many inquiries arrive weekly? How many become appointments?','Which metric should improve in 30 days?','Test before launch: normal inquiry, unavailable time, unknown price, opt-out and human transfer.'].join('\n\n')
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([brief],{type:'text/plain'}));a.download='LIV8-team-plan.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 render()
 </script><script>
