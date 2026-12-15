@@ -69,7 +69,7 @@ dialog{width:min(960px,96vw);max-height:94dvh;padding:16px;border:1px solid #657
 #department [aria-pressed=true],#steps [aria-pressed=true]{background:#173e4a;color:#82fff3;border-color:#63e7df}
 #steps [aria-pressed=true]:before{content:"✓ "}
 #steps button:last-child{color:#8eeaf9;border-style:dashed}
-#summaryTeam,#handoffs{white-space:pre-line;margin:16px 0;color:#a4f7ff;font-weight:bold}
+#studio{margin:22px 0;padding:20px}#studio .grid{gap:8px}#clone,#cancelRole,#myRoles button,#directory .copyRole{color:#80efef;background:#0a1430;border:1px solid #4d778d}#myRoles div{display:flex;gap:6px}#myRoles button:last-child{width:auto}#roleError{color:#ffc495}#summaryTeam,#handoffs{white-space:pre-line;margin:16px 0;color:#a4f7ff;font-weight:bold}
 #handoffs:empty{display:none}
 #prompt:empty{margin:0}
 @media(max-width:490px){#department button{flex:1 1 43%;padding:11px 5px}.navlinks{gap:9px}.navlinks a{font-size:12px}}
@@ -79,7 +79,24 @@ dialog{width:min(960px,96vw);max-height:94dvh;padding:16px;border:1px solid #657
 <p>Choose where work gets stuck or try a suggested pair. Mix roles across departments.</p>
 <details><summary>Start with an industry example</summary><p>These presets replace your current team.</p><div id="bundles"></div></details>
 <details><summary>Choose individual tasks</summary><div id="needs"></div></details>
-<label>Anything unique about your process?<textarea id="customWork" maxlength="700" placeholder="Our setter books estimates. The closer needs photos and job notes before calling."></textarea></label><div id="clearTeam"></div><div id="summaryTeam" aria-live="polite"></div><a id="briefLink" href="#result" class="cta">Review my team ↓</a>
+<div class="card featured" id="studio">
+<span class="tag">CREATE YOUR OWN</span>
+<h3>Need a role that’s unique to your business?</h3>
+<p>Start with a blank role or clone a role from our library and tailor its skills.</p>
+<div class="grid"><button type="button" id="blank">＋ Start from scratch</button><button type="button" id="clone">Clone a role</button></div>
+<div id="editor" hidden>
+<label id="pickLabel">Choose a starting role<select id="template"></select></label>
+<label>Role name<input id="roleName" maxlength="80" placeholder="Weekend dispatch lead"></label>
+<label>What should it do? One task per line<textarea rows="5" id="duties" maxlength="2500" placeholder="Check the weekend roster&#10;Route new calls to the duty technician"></textarea></label>
+<label>When should it run?<input id="timing" maxlength="500" placeholder="Weekends, when a call comes in"></label>
+<label>What needs human approval?<textarea id="limits" maxlength="650" placeholder="Ask the manager before quoting overtime."></textarea></label>
+<small>Each custom role counts toward your plan. We confirm tools, scope and price before setup. Download your plan to keep a copy.</small>
+<p role="alert" id="roleError"></p>
+<div class="grid"><button id="commitRole" type="button">Add to my team</button><button id="cancelRole" type="button">Cancel</button></div>
+</div>
+<div id="myRoles"></div>
+</div>
+<label>Anything unique about your process?<textarea id="customWork" maxlength="700" placeholder="Our setter books estimates. The closer needs photos and job notes before calling."></textarea></label><div id="clearTeam"></div><div id="summaryTeam" tabindex="-1" aria-live="polite"></div><a id="briefLink" href="#result" class="cta">Review my team ↓</a>
 <a href="#library">Browse all 19 role guides ↓</a><div id="result" tabindex="-1" class="card featured"><span class="tag">YOUR RECOMMENDED PLAN</span><label>Who will manage your team?<select id="mode"><option value="managed">LIV8 manages it monthly</option><option value="self">My team takes over after setup</option></select></label><div id="plan" aria-live="polite"></div><div id="handoffs"></div><a href="#builder">Edit team ↑</a></div>
 <div id="recommendations"></div>
 <p>These are proposed skills. We confirm connected tools, permissions and human approvals during setup.</p>
@@ -376,6 +393,51 @@ function detail(parent,title,body){
  const p=document.createElement('p'),b=document.createElement('b')
  b.textContent=title;p.append(b,document.createElement('br'),body);parent.append(p)
 }
+const customRoles=new Map(),roleAt=i=>customRoles.get(i)||catalog[i]
+let editing=null,source=null
+catalog.forEach(([name],i)=>{
+ const o=document.createElement('option');o.value=String(i);o.textContent=name;el('template').append(o)
+})
+function populate(index){
+ source=index
+ const row=index===null?null:roleAt(index)
+ el('roleName').value=row?(index<catalog.length?row[0]+' · Custom':row[0]):''
+ el('duties').value=row?row[2].split('|').join('\n'):''
+ el('timing').value=row?row[6]:''
+ el('limits').value=row?(index<catalog.length?row[7]+' — ':'')+row[8]:''
+ el('roleError').textContent=''
+}
+function startRole(index){
+ editing=customRoles.has(index)?index:null
+ el('editor').hidden=false
+ el('pickLabel').hidden=index===null||editing!==null
+ if(!el('pickLabel').hidden)el('template').value=String(index)
+ populate(index)
+ el('commitRole').textContent=editing===null?'Add to my team':'Save changes'
+ el('studio').scrollIntoView({block:'start'})
+}
+el('blank').onclick=()=>startRole(null)
+el('clone').onclick=()=>startRole(0)
+el('template').onchange=()=>populate(+val('template'))
+el('cancelRole').onclick=()=>{el('editor').hidden=true;editing=null}
+el('commitRole').onclick=()=>{
+ const name=val('roleName'),tasks=val('duties').split(/[\n|]+/).map(s=>s.trim()).filter(Boolean)
+ if(!name||!tasks.length){el('roleError').textContent='Add a role name and at least one task.';return}
+ if([...catalog,...customRoles.values()].some((row,i)=>i!==editing&&row[0].toLowerCase()===name.toLowerCase())){el('roleError').textContent='Give this role a distinct name.';return}
+ const id=editing??catalog.length+customRoles.size
+ const origin=source===null?'Custom role':editing!==null?roleAt(editing)[1]:'Based on '+catalog[source][0]
+ customRoles.set(id,[name,origin,tasks.join('|'),'Which tools and handoffs does this role need?','Confirm during setup','Test the requested tasks with sample data',val('timing')||'Confirm schedule during setup','Approval rules',val('limits')||'Hold external actions until approval rules are agreed.'])
+ selected.add(id);el('editor').hidden=true;editing=null;render()
+ el('summaryTeam').focus()
+}
+function renderCustom(){
+ const list=el('myRoles');list.replaceChildren()
+ customRoles.forEach(([name],i)=>{
+  const div=document.createElement('div')
+  button(div,(selected.has(i)?'✓ Remove ':'＋ Add ')+name,()=>{if(selected.has(i))selected.delete(i);else selected.add(i);render()})
+  button(div,'Edit',()=>startRole(i));list.append(div)
+ })
+}
 const guides=catalog.map(([name,task,skills,q,access,example,routine,trigger,rule],i)=>{
  const box=document.createElement('details'),head=document.createElement('summary')
  head.textContent=name;box.append(head)
@@ -385,7 +447,7 @@ const guides=catalog.map(([name,task,skills,q,access,example,routine,trigger,rul
  box.append(ul)
  detail(box,'Recurring work',routine);detail(box,'Tools & information',access)
  detail(box,trigger+'?',rule)
- const toggle=button(box,'Add to team',()=>buttons[i].onclick());const review=document.createElement('a');review.href='#result';review.textContent='Review team ↑';box.append(review)
+ const toggle=button(box,'Add to team',()=>buttons[i].onclick());button(box,'Clone & customize',()=>startRole(i)).className='copyRole';const review=document.createElement('a');review.href='#result';review.textContent='Review team ↑';box.append(review)
  return {box,toggle}
 })
 ;[6,15,16,3,17,1,18,0,4,2,5,7,8,9,10,11,12,13,14].forEach(i=>el('directory').append(guides[i].box))
@@ -407,27 +469,29 @@ function pricing(n,self){
  return (n===1?'Starter · $197/month ($98 first month if eligible)':n===2?'Power Pair · $297/month':'Full Team · $997/month for up to 15 roles')+'\nManaged by LIV8. Usage costs quoted separately.'
 }
 function render(){
+ renderCustom()
  const ids=[...selected],n=ids.length,self=val('mode')==='self'
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(selected.has(i))))
  for(const b of el('steps').children)if(b.roleId!==undefined)b.setAttribute('aria-pressed',String(selected.has(b.roleId)))
  guides.forEach(({toggle},i)=>toggle.textContent=selected.has(i)?'Remove from team':'Add to team')
- el('summaryTeam').textContent=n?ids.map(i=>catalog[i][0]).join(' + '):'No roles selected yet'
+ el('summaryTeam').textContent=n?ids.map(i=>roleAt(i)[0]).join(' + '):'No roles selected yet'
  el('briefLink').textContent=n?'Review my team & pricing ↓':'Explore all roles ↓';el('briefLink').href=n?'#result':'#library'
  el('plan').textContent=pricing(n,self)
  el('handoffs').textContent=handoffs().join('\n\n')
  el('recommendations').replaceChildren()
  ids.forEach(i=>{
-  const [name,task,skills,q]=catalog[i],box=document.createElement('div')
+  const [name,task,skills,q]=roleAt(i),box=document.createElement('div')
   box.className='roleBox'
   const heading=document.createElement('b');heading.textContent=name;box.append(heading)
   const ul=document.createElement('ul')
   skills.split('|').forEach(skill=>{const li=document.createElement('li');li.textContent=skill;ul.append(li)})
   box.append(ul)
-  detail(box,'Recurring work',catalog[i][6])
-  detail(box,'Approval example',catalog[i][7]+' — '+catalog[i][8])
+  detail(box,'Recurring work',roleAt(i)[6])
+  detail(box,'Approval example',roleAt(i)[7]+' — '+roleAt(i)[8])
   const label=document.createElement('label'),input=document.createElement('input')
   label.textContent=q;input.placeholder='Optional setup notes';input.maxLength=350;input.value=answers.get(i)||''
   input.oninput=()=>answers.set(i,input.value);label.append(input);box.append(label)
+  if(customRoles.has(i))button(box,'Edit role',()=>startRole(i))
   button(box,'Remove '+name,()=>{selected.delete(i);render();el('result').focus()})
   el('recommendations').append(box)
  })
@@ -448,7 +512,7 @@ if(!t||t.length+val('facts').length+1>4000){el('notice').textContent='Choose a s
 el('facts').value=(val('facts')+'\n'+t).trim();el('notice').textContent='Added locally. Review the guide above.'}
 el('save').onclick=()=>{
 if(!el('builder').reportValidity())return
-const brief=['LIV8 AI',val('offer')||'Your business',el('plan').textContent,'Website for review: '+val('site'),'Special requirements for review: '+val('customWork'),...[...selected].map(i=>{const [name,task,skills,q]=catalog[i];return [name,task,...skills.split('|').map(x=>'• '+x),'Tools: '+catalog[i][4],'Example: '+catalog[i][5],'Recurring: '+catalog[i][6],'Test: '+catalog[i][7]+' — '+catalog[i][8],q+' '+(answers.get(i)||'')].join('\n')}),...handoffs(),'Approved prices, hours and FAQ: '+val('facts'),'Human handoff: '+val('human'),'Which channels and calendars are approved?','What must never be promised?','How many inquiries arrive weekly? How many become appointments?','Which metric should improve in 30 days?','Test before launch: normal inquiry, unavailable time, unknown price, opt-out and human transfer.'].join('\n\n')
+const brief=['LIV8 AI',val('offer')||'Your business',el('plan').textContent,'Website for review: '+val('site'),'Special requirements for review: '+val('customWork'),...[...selected].map(i=>{const [name,task,skills,q]=roleAt(i);return [name,task,...skills.split('|').map(x=>'• '+x),'Tools: '+roleAt(i)[4],'Example: '+roleAt(i)[5],'Recurring: '+roleAt(i)[6],'Test: '+roleAt(i)[7]+' — '+roleAt(i)[8],q+' '+(answers.get(i)||'')].join('\n')}),...handoffs(),'Approved prices, hours and FAQ: '+val('facts'),'Human handoff: '+val('human'),'Which channels and calendars are approved?','What must never be promised?','How many inquiries arrive weekly? How many become appointments?','Which metric should improve in 30 days?','Test before launch: normal inquiry, unavailable time, unknown price, opt-out and human transfer.'].join('\n\n')
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([brief],{type:'text/plain'}));a.download='LIV8-team-plan.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 render()
 </script><script>
