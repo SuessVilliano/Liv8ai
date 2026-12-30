@@ -26,7 +26,7 @@ const LPOnboarding=lpPage('Onboarding'), LPLogin=lpPage('Login'), LPWorkspace=lp
 
 function Router() {
   return (
-    <Suspense fallback={<div role="status" className="p-8">Loading LIV8 AI…</div>}><Switch>
+    <Suspense fallback={<div role="status" className="lv-loading"><div className="lv-loading-orb" aria-hidden="true">8</div>Loading LIV8 AI…</div>}><Switch>
       <Route path="/launchpad" component={Launchpad} />
       <Route path="/launchpad/editorial" component={Editorial} />
       <Route path="/launchpad/onboarding" component={LPOnboarding} />

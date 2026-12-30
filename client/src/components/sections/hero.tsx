@@ -1,93 +1,31 @@
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Calendar, Sparkles, Users } from "lucide-react";
-import { Link } from "wouter";
-
-export default function Hero() {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  return (
-    <section id="home" className="hero-gradient pt-20 pb-16 relative overflow-hidden min-h-screen flex items-center">
-      {/* Circuit pattern overlay */}
-      <div className="absolute inset-0 circuit-pattern opacity-30"></div>
-      
-      {/* Animated floating elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-3 h-3 bg-cyan-400 rounded-full pulse-glow animate-bounce [animation-delay:0s]"></div>
-        <div className="absolute top-1/3 right-1/4 w-2 h-2 bg-cyan-300 rounded-full pulse-glow animate-bounce [animation-delay:1s]"></div>
-        <div className="absolute bottom-1/3 left-1/3 w-4 h-4 bg-cyan-500 rounded-full pulse-glow animate-bounce [animation-delay:2s]"></div>
-        <div className="absolute top-2/3 right-1/3 w-2 h-2 bg-cyan-200 rounded-full pulse-glow animate-bounce [animation-delay:0.5s]"></div>
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, Bot, CalendarCheck, MessageSquare, Workflow, Play, CheckCircle2 } from "lucide-react";
+import { depthMove, depthReset } from "@/components/project-showcase";
+const stages=[
+  {name:"Capture",icon:MessageSquare,title:"A customer makes a request",description:"Capture an inquiry from chat, voice or a connected lead form.",result:"New inquiry captured"},
+  {name:"Coordinate",icon:Bot,title:"The AI team takes action",description:"An agent reviews the request, applies business rules and prepares the next action.",result:"Follow-up prepared"},
+  {name:"Complete",icon:CalendarCheck,title:"The next step is booked",description:"A scheduling workflow coordinates the appointment and keeps the team informed.",result:"Booking workflow ready"},
+];
+export default function Hero(){
+  const [step,setStep]=useState(0);
+  const active=stages[step];
+  return <section id="home" className="lv-hero">
+    <div className="lv-ambient" aria-hidden="true"><i/><i/><i/></div>
+    <div className="lv-shell lv-hero-inner">
+      <div className="lv-hero-copy">
+        <p className="lv-kicker"><span className="lv-status-dot"/> AI systems built around your business</p>
+        <h1>Build smarter.<br/><span className="lv-gradient">Operate better.</span></h1>
+        <p className="lv-hero-lead">Custom apps, connected business operating systems and managed AI teams that turn everyday work into automated workflows.</p>
+        <div className="lv-actions"><a className="lv-button lv-primary" href="/book-a-call">Book a strategy call <ArrowRight size={19}/></a><a className="lv-button lv-secondary" href="/portfolio">Explore our work <ArrowUpRight size={18}/></a></div>
+        <a className="lv-textlink lv-video" href="https://www.youtube.com/watch?v=4fqOCqEk6u4" target="_blank" rel="noopener noreferrer"><Play size={16}/> Watch our original build demo</a>
       </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
-        <div className="text-left">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 animate-fade-in-up leading-tight">
-            Where data meets
-            <span className="gradient-text block">intelligence</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-300 mb-8 animate-fade-in-up [animation-delay:0.2s] leading-relaxed">
-            We build in minutes what others drag out for months. From consultation to creation—your vision becomes reality faster than you thought possible.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up [animation-delay:0.4s]">
-            <Link href="/book-a-call">
-              <Button
-                size="lg"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 text-lg font-semibold pulse-glow border border-cyan-400"
-              >
-                Book Strategy Call
-                <Calendar className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-            <Link href="/affiliate">
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-background px-8 py-4 text-lg font-semibold"
-              >
-                Join Affiliate Program
-                <Users className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-          </div>
-          
-          {/* Additional Navigation */}
-          <div className="flex justify-center mt-6 animate-fade-in-up [animation-delay:0.6s]">
-            <Link href="/built-in-minutes">
-              <span className="text-cyan-400 hover:text-cyan-300 underline text-lg font-medium cursor-pointer">
-                See How We Build Apps in Minutes →
-              </span>
-            </Link>
-          </div>
-        </div>
-
-        {/* AI Demo Video */}
-        <div className="relative animate-fade-in-up [animation-delay:0.6s]">
-          <div className="relative bg-gradient-to-br from-cyan-500/10 to-purple-500/10 rounded-2xl p-6 backdrop-blur-sm">
-            <div className="aspect-video rounded-xl overflow-hidden shadow-2xl shadow-cyan-500/30">
-              <iframe
-                src="https://www.youtube.com/embed/4fqOCqEk6u4?si=vHXlodH1KE3d-c1K"
-                title="LIV8AI - AI Solutions Demo"
-                className="w-full h-full"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              ></iframe>
-            </div>
-            
-            {/* Glowing effect around video */}
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-2xl blur-xl animate-pulse -z-10"></div>
-            
-            {/* Floating data points */}
-            <div className="absolute -top-4 -right-4 w-8 h-8 bg-cyan-400 rounded-full pulse-glow animate-pulse [animation-delay:1s]"></div>
-            <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-purple-400 rounded-full pulse-glow animate-pulse [animation-delay:2s]"></div>
-            <div className="absolute top-1/2 -right-6 w-4 h-4 bg-cyan-300 rounded-full pulse-glow animate-pulse [animation-delay:0.5s]"></div>
-          </div>
-        </div>
+      <div className="lv-hero-visual lv-glass lv-tilt" onPointerMove={depthMove} onPointerLeave={depthReset}>
+        <div className="lv-windowbar"><span><Workflow size={18}/> LIV8 Intelligence</span><span className="lv-demo-label">Interactive example</span></div>
+        <div className="lv-orb-stage" aria-hidden="true"><div className="lv-ring lv-ring-1"/><div className="lv-ring lv-ring-2"/><div className="lv-ring lv-ring-3"/><div className="lv-orb"><div className="lv-orb-inner">8</div></div><span className="lv-orb-label lv-orb-left">CRM</span><span className="lv-orb-label lv-orb-right">Voice & chat</span><span className="lv-orb-label lv-orb-bottom">Workflows</span></div>
+        <div className="lv-steps" role="group" aria-label="Workflow example stages">{stages.map((s,i)=><button key={s.name} type="button" aria-pressed={step===i} onClick={()=>setStep(i)}><s.icon size={19}/>{s.name}</button>)}</div>
+        <div className="lv-stage-result" aria-live="polite" key={active.name}><div><h2>{active.title}</h2><p>{active.description}</p></div><div className="lv-result"><CheckCircle2 size={17}/>{active.result}</div></div>
+        <a href="/ai-team" className="lv-textlink">Try the full AI team demo <ArrowRight size={16}/></a>
       </div>
-    </section>
-  );
+    </div>
+  </section>;
 }
